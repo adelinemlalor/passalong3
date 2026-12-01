@@ -21,6 +21,7 @@ export type Database = {
           name: string
           position: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           key: string
@@ -43,6 +44,7 @@ export type Database = {
           reason: string
           reporter_id: string
         }
+        ComputedFields: never
         Insert: {
           claim_id: string
           created_at?: string
@@ -82,6 +84,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           circle_id: string
           joined_at?: string
@@ -130,6 +133,7 @@ export type Database = {
           required_email_domain: string | null
           type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -183,6 +187,7 @@ export type Database = {
           receiver_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -226,6 +231,7 @@ export type Database = {
           label: string
           normalized: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           label: string
@@ -249,6 +255,7 @@ export type Database = {
           name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category_id?: string | null
           circle_id?: string | null
@@ -299,6 +306,7 @@ export type Database = {
           item_id: string
           position: number
         }
+        ComputedFields: never
         Insert: {
           circle_id: string
           item_id: string
@@ -334,6 +342,7 @@ export type Database = {
           user_id: string | null
           wish_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           item_id: string
@@ -377,6 +386,7 @@ export type Database = {
           item_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           item_id: string
           user_id: string
@@ -422,6 +432,7 @@ export type Database = {
           status: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           category_id?: string | null
@@ -502,6 +513,7 @@ export type Database = {
           text: string
           writer_id: string
         }
+        ComputedFields: never
         Insert: {
           claim_id: string
           created_at?: string
@@ -552,6 +564,7 @@ export type Database = {
           id: boolean
           revision: number
         }
+        ComputedFields: never
         Insert: {
           applied?: number
           id?: boolean
@@ -576,6 +589,7 @@ export type Database = {
           slots: string[]
           text: string
         }
+        ComputedFields: never
         Insert: {
           claim_id: string
           created_at?: string
@@ -626,6 +640,7 @@ export type Database = {
           read_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           claim_id?: string | null
@@ -692,6 +707,7 @@ export type Database = {
           onboarded: boolean
           pickup_times: string[]
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string
@@ -727,6 +743,7 @@ export type Database = {
           item_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           item_id: string
           user_id: string
@@ -759,6 +776,7 @@ export type Database = {
           id: string
           words: string[]
         }
+        ComputedFields: never
         Insert: {
           category: string
           category_id?: string | null
@@ -786,6 +804,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           role: string
           user_id: string
@@ -808,6 +827,7 @@ export type Database = {
           text: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           category_id?: string | null
@@ -871,15 +891,15 @@ export type Database = {
         Returns: Json
       }
       admin_members: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           circle_id: string
           display_name: string
           user_id: string
         }[]
       }
-      admin_metrics: { Args: never; Returns: Json }
-      admin_reply_metrics: { Args: never; Returns: Json }
+      admin_metrics: { Args: Record<PropertyKey, never>; Returns: Json }
+      admin_reply_metrics: { Args: Record<PropertyKey, never>; Returns: Json }
       apply_matches: {
         Args: { expected: number; pairs: Json }
         Returns: boolean
@@ -888,7 +908,7 @@ export type Database = {
         Args: { action: string; payload: Json }
         Returns: Json
       }
-      category_admin_data: { Args: never; Returns: Json }
+      category_admin_data: { Args: Record<PropertyKey, never>; Returns: Json }
       chat_participant: { Args: { claim: string }; Returns: boolean }
       chat_preferences: { Args: { claim: string }; Returns: string[] }
       circle_action: { Args: { action: string; payload?: Json }; Returns: Json }
@@ -907,16 +927,16 @@ export type Database = {
       }
       clean_text: { Args: { t: string }; Returns: string }
       custom_category_key: { Args: { t: string }; Returns: string }
-      find_circles: { Args: never; Returns: Json }
+      find_circles: { Args: Record<PropertyKey, never>; Returns: Json }
       has_item_access: { Args: { item: string }; Returns: boolean }
-      home_activity: { Args: never; Returns: Json }
+      home_activity: { Args: Record<PropertyKey, never>; Returns: Json }
       invite_preview: {
         Args: { token: string }
         Returns: {
           name: string
         }[]
       }
-      is_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_member: { Args: { c: string }; Returns: boolean }
       item_preview: {
         Args: { item: string }
@@ -942,7 +962,7 @@ export type Database = {
         Args: { circle: string; member: string }
         Returns: Json
       }
-      my_circles: { Args: never; Returns: Json }
+      my_circles: { Args: Record<PropertyKey, never>; Returns: Json }
       normal_words: { Args: { t: string }; Returns: string[] }
       passalong_action: {
         Args: { action: string; payload?: Json }
@@ -960,7 +980,7 @@ export type Database = {
         Args: { action: string; payload?: Json }
         Returns: Json
       }
-      process_due: { Args: never; Returns: undefined }
+      process_due: { Args: Record<PropertyKey, never>; Returns: undefined }
       safe_general_area: { Args: { t: string }; Returns: boolean }
       wish_matches: {
         Args: { cat: string; p: string; t: string }
