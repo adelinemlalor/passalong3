@@ -34,3 +34,6 @@
 
 - Home activity uses an authenticated aggregate across active item audiences and deduplicates shared items and members; completed timestamps come from claims, not item post dates.
 - Admin reply rates count mature claims only and inspect sender/timestamps without exporting message text; this avoids penalizing claims before their reply window ends.
+- Placeholder names ("Circle member") are blocked by NameGate inside the _authenticated layout and never displayed (personName); a real first name is required before any screen.
+- The one-time welcome screen is tracked by profiles.welcomed (set via the profile action) and shown from Home; /welcome re-opens it without changing the flag.
+- PhotoPicker re-encodes every photo to JPEG in the browser so preview and upload match (HEIC and oversized files used to fail silently).

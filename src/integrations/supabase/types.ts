@@ -706,6 +706,7 @@ export type Database = {
           message_emails: boolean
           onboarded: boolean
           pickup_times: string[]
+          welcomed: boolean
         }
         ComputedFields: never
         Insert: {
@@ -721,6 +722,7 @@ export type Database = {
           message_emails?: boolean
           onboarded?: boolean
           pickup_times?: string[]
+          welcomed?: boolean
         }
         Update: {
           avatar_url?: string | null
@@ -735,6 +737,7 @@ export type Database = {
           message_emails?: boolean
           onboarded?: boolean
           pickup_times?: string[]
+          welcomed?: boolean
         }
         Relationships: []
       }

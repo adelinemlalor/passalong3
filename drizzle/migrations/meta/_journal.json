@@ -92,6 +92,13 @@
       "when": 1794904240818,
       "tag": "0012_clearout_button_tapped_event",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796148088544,
+      "tag": "0013_discovery_names_welcome_photo_edit",
+      "breakpoints": true
     }
   ]
 }

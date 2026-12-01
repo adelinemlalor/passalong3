@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Copy, MapPin, UserRound, PackageOpen } from "lucide-react";
+import { Copy, MapPin, PackageOpen } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { categoryLabel } from "@/lib/passalong/category-rules";
@@ -12,6 +12,10 @@ import { getMemberProfile } from "@/lib/passalong/circles.functions";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import { ConditionDisclosure, InvalidLink } from "./failure";
+import { PersonAvatar } from "./welcome";
+import { personName } from "@/lib/passalong/live-rules";
+import { PhotoPicker } from "@/components/passalong/photo-picker";
+import { supabase } from "@/integrations/supabase/client";
 export function MemberDetail({ id }: { id: string }) {
   const { data, act, busy } = useLive(),
     navigate = useNavigate();
@@ -20,7 +24,9 @@ export function MemberDetail({ id }: { id: string }) {
   const [editing, setEditing] = useState(false),
     [title, setTitle] = useState(item?.title ?? ""),
     [category, setCategory] = useState(item?.category ?? ""),
-    [missed, setMissed] = useState(false);
+    [missed, setMissed] = useState(false),
+    [newPhoto, setNewPhoto] = useState(""),
+    [photoError, setPhotoError] = useState("");
   const memberFn=useServerFn(getMemberProfile);
   const sharedCircle=item?.circle_ids.find(cid=>data.circles.some(c=>c.id===cid));
   const profile=useQuery({queryKey:["item-giver",data.userId,item?.giver_id,sharedCircle],queryFn:()=>sharedCircle&&item?memberFn({data:{id:sharedCircle,memberId:item.giver_id}}):null,enabled:Boolean(sharedCircle&&item)});
@@ -78,7 +84,7 @@ export function MemberDetail({ id }: { id: string }) {
               </span>
             </div>
           </div>
-          <div className="giver-panel">{person?.photo?<img className="avatar" src={person.photo} alt={person.display_name}/>:<UserRound className="text-primary" size={36}/>}<div><strong className="block">Posted by {person?.display_name??"Circle member"}</strong>{profile.data?.bio && <p>{profile.data.bio.split(/\r?\n/)[0]}</p>}{sharedCircle&&person&&<Button asChild variant="link" className="p-0"><Link to="/c/$id/member/$memberId" params={{id:sharedCircle,memberId:person.id}}>View profile</Link></Button>}{profile.isError&&<Button variant="link" onClick={()=>profile.refetch()}>Try loading profile again</Button>}</div></div>
+          <div className="giver-panel"><PersonAvatar name={person?.display_name} photo={person?.photo} size={48}/><div><strong className="block">Posted by {personName(person?.display_name)}</strong>{profile.data?.bio && <p>{profile.data.bio.split(/\r?\n/)[0]}</p>}{sharedCircle&&person&&<Button asChild variant="link" className="p-0"><Link to="/c/$id/member/$memberId" params={{id:sharedCircle,memberId:person.id}}>View profile</Link></Button>}{profile.isError&&<Button variant="link" onClick={()=>profile.refetch()}>Try loading profile again</Button>}</div></div>
           <p className="text-xs text-muted-foreground">The giver shares the exact spot in the chat after you claim, if they choose.</p>
           <div className="grid gap-3 mt-6">
             {own ? (
@@ -161,7 +167,17 @@ export function MemberDetail({ id }: { id: string }) {
               className="grid gap-3 mt-5"
               onSubmit={async (e) => {
                 e.preventDefault();
-                await act("edit_item", { item_id: id, title, category,custom_category:customCategory });
+                setPhotoError("");
+                let photo_path = "";
+                if (newPhoto) {
+                  const file = await fetch(newPhoto).then((r) => r.blob());
+                  const path = `${data.userId}/${crypto.randomUUID()}.jpg`;
+                  const upload = await supabase.storage.from("item-photos").upload(path, file, { contentType: "image/jpeg" });
+                  if (upload.error) { setPhotoError("Your new photo didn't upload. Try again or choose another photo."); return; }
+                  photo_path = path;
+                }
+                await act("edit_item", { item_id: id, title, category,custom_category:customCategory, ...(photo_path ? { photo_path } : {}) });
+                setNewPhoto("");
                 setEditing(false);
               }}
             >
@@ -176,6 +192,8 @@ export function MemberDetail({ id }: { id: string }) {
                 />
               </label>
               <CategoryPicker categories={data.categories} value={category} onChange={setCategory} custom={customCategory} onCustomChange={setCustomCategory}/>
+              <div><p className="form-label mb-3">Photo</p><PhotoPicker image={newPhoto || item.photo_url} onChange={setNewPhoto} /></div>
+              {photoError && <p role="alert" className="live-notice">{photoError}</p>}
               <Button type="submit" disabled={busy}>
                 Save changes
               </Button>

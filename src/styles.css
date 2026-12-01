@@ -227,3 +227,10 @@ body:has(#lovable-badge) .live-app .composer{bottom:calc(73px + var(--hosting-la
 .tour-title{font-family:'DM Serif Display',Georgia,serif;font-size:24px;line-height:1.2}
 .tour-body{font-size:14px;line-height:1.6;margin-top:8px;color:var(--muted-foreground)}
 .tour-highlight{outline:3px solid var(--primary);outline-offset:4px;border-radius:14px;position:relative;z-index:1;transition:outline-color .2s}
+.person-avatar{display:inline-grid;place-items:center;flex-shrink:0;border-radius:50%;object-fit:cover}
+.person-initial{background:var(--secondary);color:var(--primary);font-weight:700;font-family:'Manrope',sans-serif}
+.photo-upload{cursor:pointer}.photo-dragging{outline:2px dashed var(--primary);outline-offset:4px}
+.swipe-explainer{margin-top:8px;font-size:14px;color:var(--muted-foreground);max-width:560px}
+.welcome-screen{text-align:left}.welcome-screen h1{margin:14px 0 12px}.welcome-steps{list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:14px}.welcome-steps li{display:flex;align-items:center;gap:14px;font-weight:600}.welcome-step-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--secondary);color:var(--primary);flex-shrink:0}
+.live-app .bottom-nav,.bottom-nav{position:fixed;left:0;right:0;margin:0 auto;transform:none;height:calc(73px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box}
+.live-app .app-main{padding-bottom:calc(130px + env(safe-area-inset-bottom))}

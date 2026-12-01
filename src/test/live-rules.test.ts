@@ -63,3 +63,18 @@ describe("Real Passalong rules", () => {
   it("retains original events and adds explicit pickup events", () => expect(EVENT_NAMES).toHaveLength(36));
   it("records clear-out button taps as their own event", () => expect(EVENT_NAMES).toContain("clearout_button_tapped"));
 });
+
+import { needsRealName, personName } from "@/lib/passalong/live-rules";
+describe("real names", () => {
+  it("asks for a name when the placeholder or nothing is set", () => {
+    expect(needsRealName("Circle member")).toBe(true);
+    expect(needsRealName("Circle m.")).toBe(true);
+    expect(needsRealName("")).toBe(true);
+    expect(needsRealName("Mary B")).toBe(false);
+  });
+  it("never displays the placeholder as a person's name", () => {
+    expect(personName("Circle member")).toBe("New member");
+    expect(personName("Circle M.")).toBe("New member");
+    expect(personName("Mary B.")).toBe("Mary B.");
+  });
+});

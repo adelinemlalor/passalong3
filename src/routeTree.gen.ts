@@ -27,6 +27,7 @@ import { Route as AuthenticatedPostRouteImport } from './routes/_authenticated/p
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedStartCircleRouteImport } from './routes/_authenticated/start-circle'
 import { Route as AuthenticatedSwipeRouteImport } from './routes/_authenticated/swipe'
+import { Route as AuthenticatedWelcomeRouteImport } from './routes/_authenticated/welcome'
 import { Route as AuthenticatedWishlistRouteImport } from './routes/_authenticated/wishlist'
 import { Route as CollectionsIdRouteImport } from './routes/collections.$id'
 import { Route as IIdRouteImport } from './routes/i.$id'
@@ -134,6 +135,11 @@ const AuthenticatedSwipeRoute = AuthenticatedSwipeRouteImport.update({
   path: '/swipe',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedWelcomeRoute = AuthenticatedWelcomeRouteImport.update({
+  id: '/welcome',
+  path: '/welcome',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedWishlistRoute = AuthenticatedWishlistRouteImport.update({
   id: '/wishlist',
   path: '/wishlist',
@@ -227,6 +233,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof AuthenticatedProfileRoute
   '/start-circle': typeof AuthenticatedStartCircleRoute
   '/swipe': typeof AuthenticatedSwipeRoute
+  '/welcome': typeof AuthenticatedWelcomeRoute
   '/wishlist': typeof AuthenticatedWishlistRoute
   '/collections/$id': typeof CollectionsIdRoute
   '/i/$id': typeof IIdRoute
@@ -260,6 +267,7 @@ export interface FileRoutesByTo {
   '/profile': typeof AuthenticatedProfileRoute
   '/start-circle': typeof AuthenticatedStartCircleRoute
   '/swipe': typeof AuthenticatedSwipeRoute
+  '/welcome': typeof AuthenticatedWelcomeRoute
   '/wishlist': typeof AuthenticatedWishlistRoute
   '/collections/$id': typeof CollectionsIdRoute
   '/i/$id': typeof IIdRoute
@@ -295,6 +303,7 @@ export interface FileRoutesById {
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/start-circle': typeof AuthenticatedStartCircleRoute
   '/_authenticated/swipe': typeof AuthenticatedSwipeRoute
+  '/_authenticated/welcome': typeof AuthenticatedWelcomeRoute
   '/_authenticated/wishlist': typeof AuthenticatedWishlistRoute
   '/collections/$id': typeof CollectionsIdRoute
   '/i/$id': typeof IIdRoute
@@ -330,6 +339,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/start-circle'
     | '/swipe'
+    | '/welcome'
     | '/wishlist'
     | '/collections/$id'
     | '/i/$id'
@@ -363,6 +373,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/start-circle'
     | '/swipe'
+    | '/welcome'
     | '/wishlist'
     | '/collections/$id'
     | '/i/$id'
@@ -397,6 +408,7 @@ export interface FileRouteTypes {
     | '/_authenticated/profile'
     | '/_authenticated/start-circle'
     | '/_authenticated/swipe'
+    | '/_authenticated/welcome'
     | '/_authenticated/wishlist'
     | '/collections/$id'
     | '/i/$id'
@@ -558,6 +570,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSwipeRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/welcome': {
+      id: '/_authenticated/welcome'
+      path: '/welcome'
+      fullPath: '/welcome'
+      preLoaderRoute: typeof AuthenticatedWelcomeRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/wishlist': {
       id: '/_authenticated/wishlist'
       path: '/wishlist'
@@ -671,6 +690,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedStartCircleRoute: typeof AuthenticatedStartCircleRoute
   AuthenticatedSwipeRoute: typeof AuthenticatedSwipeRoute
+  AuthenticatedWelcomeRoute: typeof AuthenticatedWelcomeRoute
   AuthenticatedWishlistRoute: typeof AuthenticatedWishlistRoute
   AuthenticatedCIdRoute: typeof AuthenticatedCIdRoute
   AuthenticatedMessagesIdRoute: typeof AuthenticatedMessagesIdRoute
@@ -692,6 +712,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedStartCircleRoute: AuthenticatedStartCircleRoute,
   AuthenticatedSwipeRoute: AuthenticatedSwipeRoute,
+  AuthenticatedWelcomeRoute: AuthenticatedWelcomeRoute,
   AuthenticatedWishlistRoute: AuthenticatedWishlistRoute,
   AuthenticatedCIdRoute: AuthenticatedCIdRoute,
   AuthenticatedMessagesIdRoute: AuthenticatedMessagesIdRoute,

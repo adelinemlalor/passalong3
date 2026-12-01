@@ -73,6 +73,7 @@ export function NoCircle() {
     <div className="empty-state">
       <h1>Your circle is waiting</h1>
       <p>Open an invite link from your circle to join.</p>
+      <p className="mt-2"><Link className="text-primary underline" to="/welcome">How Passalong works</Link></p>
       <div className="flex flex-wrap justify-center gap-3 mt-5"><Button asChild><Link to="/start-circle">Start a circle</Link></Button><Button asChild variant="outline"><Link to="/find-circles">Find circles near you</Link></Button></div>
     </div>
   );
@@ -253,13 +254,14 @@ export function Swipe() {
     await pass();
     toast.success("Added to your wishes.");
   }
-  if (!circleId) return <NoCircle />;
+  if (!circleId) return <div className="empty-state"><h1>Join a circle to see items</h1><p>Swipe shows things people in your circles are giving away.</p><Button asChild className="mt-4"><Link to="/find-circles">Find my circle</Link></Button></div>;
   return (
     <div className="swipe-area">
       <div className="live-heading">
         <div>
           <p className="eyebrow">YOUR CIRCLE</p>
           <h1>One good thing at a time</h1>
+          <p className="swipe-explainer">Items from your circles. Swipe left to skip, swipe right or tap the heart if you'd use it, then tap Claim it. The first person to claim gets it.</p>
         </div>
       </div>
       <div className="mb-5"><CategoryPicker label="Swipe category" categories={[{id:"all",key:"All",name:"All",position:-1},...data.categories]} value={swipeCategory} onChange={setSwipeCategory} required={false}/></div>
@@ -304,11 +306,11 @@ export function Swipe() {
       ) : (
         <div className="empty-state">
           <Check />
-          <h3>You're all caught up</h3>
-          <p>New things will appear here as your circle posts them.</p>
-          <Button variant="outline" asChild>
-            <Link to="/browse">Browse your circle</Link>
-          </Button>
+          <p>Nothing new in your circles right now. Post something, or add a wish and we'll tell you when it shows up.</p>
+          <div className="flex flex-wrap justify-center gap-3 mt-4">
+            <Button asChild><Link to="/post">Post an item</Link></Button>
+            <Button variant="outline" asChild><Link to="/wishlist">Add a wish</Link></Button>
+          </div>
         </div>
       )}
       {sheet && item && (

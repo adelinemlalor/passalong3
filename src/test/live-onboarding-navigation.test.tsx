@@ -3,7 +3,7 @@ import { render, cleanup } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
-  data: { profile: { onboarded: false } },
+  data: { profile: { onboarded: false, display_name: "Mary B", welcomed: true }, circles: [] },
   circleId: "joined-circle",
   outlet: vi.fn(() => null),
   feed: vi.fn(() => null),

@@ -47,10 +47,10 @@ export function Post() {
       const file = await fetch(image).then((r) => r.blob());
       if (file.size > 10 * 1024 * 1024)
         throw new Error("Please choose a photo smaller than 10 MB.");
-      const path = `${data.userId}/${crypto.randomUUID()}.${file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg"}`;
+      const path = `${data.userId}/${crypto.randomUUID()}.jpg`;
       const { error } = await supabase.storage
         .from("item-photos")
-        .upload(path, file, { contentType: file.type });
+        .upload(path, file, { contentType: "image/jpeg" });
       if (error) throw error;
       photoUploaded = true;
       const result = await act("post", {

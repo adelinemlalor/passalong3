@@ -103,3 +103,12 @@ export function liveHead(
     ],
   };
 }
+/** True when a profile still has the placeholder name (or none) and must ask for a real first name. */
+export function needsRealName(name: string | null | undefined): boolean {
+  const n = (name ?? "").trim().toLowerCase().replace(/\.$/, "");
+  return !n || n === "circle member" || n === "circle m";
+}
+/** The name to show for a person; never the "Circle member" placeholder. */
+export function personName(name: string | null | undefined): string {
+  return needsRealName(name) ? "New member" : String(name).trim();
+}

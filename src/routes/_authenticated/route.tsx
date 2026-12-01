@@ -2,6 +2,7 @@ import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { LiveProvider } from "@/components/live/context";
 import { LiveShell } from "@/components/live/shell";
+import { NameGate } from "@/components/live/welcome";
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
   beforeLoad: async ({ location }) => {
@@ -15,7 +16,7 @@ export const Route = createFileRoute("/_authenticated")({
 function Gate() {
   return (
     <LiveProvider>
-      <LiveShell><Outlet /></LiveShell>
+      <NameGate><LiveShell><Outlet /></LiveShell></NameGate>
     </LiveProvider>
   );
 }
