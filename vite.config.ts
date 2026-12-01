@@ -14,6 +14,10 @@ export default defineConfig({
       "import.meta.env.VITE_SUPABASE_URL": JSON.stringify(
         process.env["VITE_SUPABASE_URL"] || "https://hytlateynbtzjfkpnkxo.supabase.co",
       ),
+      // Publishable (anon) key: public by design, safe in browser code.
+      "import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY": JSON.stringify(
+        process.env["VITE_SUPABASE_PUBLISHABLE_KEY"] || "sb_publishable_w5jL6SnH0jC8HsNZ0GRhMw_EYx3WIgj",
+      ),
     },
   },
   tanstackStart: {

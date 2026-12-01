@@ -10,7 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Application architecture
-- Keep the public Cloud URL fallback in Vite's build configuration while preferring injected preview bindings; published browser bundles must not depend on ignored local environment files.
+- Keep the public Cloud URL and publishable-key fallbacks in Vite's build configuration while preferring injected preview bindings; published browser bundles must not depend on ignored local environment files.
 - Keep real member data in Lovable Cloud and use authenticated server functions plus RLS; browser state is never an authority for access or claims.
 - Use the `_authenticated` layout for private screens and one top-level leaf per public invite/item preview; this preserves safe deep links and metadata.
 - Keep welcome setup on Home and the dedicated onboarding page, never in the shared layout; optional setup must not intercept other tabs or its own item/wishlist links.
