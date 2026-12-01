@@ -1,12 +1,14 @@
 import { useRef, useState } from 'react';
 import { Camera, ImagePlus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { browserPhoto } from '@/lib/passalong/photo-format';
+import { ItemPhoto } from './item-photo';
 
 const MAX_SIDE = 1600;
 
 /** Decodes any photo the browser can open and re-encodes it as a JPEG, so what you preview is exactly what gets uploaded. */
 async function toJpeg(file: File): Promise<string> {
-  const url = URL.createObjectURL(file);
+  const url = URL.createObjectURL(await browserPhoto(file));
   try {
     const img = new Image();
     img.decoding = 'async';
@@ -62,7 +64,7 @@ export function PhotoPicker({ image, onChange }: { image: string; onChange: (ima
       onDragLeave={() => setDragging(false)}
       onDrop={e => { e.preventDefault(); setDragging(false); void selectPhoto(e.dataTransfer.files?.[0]); }}
     >
-      {image ? <img src={image} alt="Photo preview" /> : <><Camera size={38} /><strong>{reading ? 'Opening your photo…' : 'Add a photo'}</strong><span>Snap it now, pick one from your photos, or drop one here</span></>}
+      {image ? <ItemPhoto src={image} alt="Photo preview" /> : <><Camera size={38} /><strong>{reading ? 'Opening your photo…' : 'Add a photo'}</strong><span>Snap it now, pick one from your photos, or drop one here</span></>}
     </div>
     <div className="photo-actions grid grid-cols-2 gap-3">
       <Button type="button" disabled={reading} onClick={() => cameraRef.current?.click()}><Camera size={18} />Take a photo</Button>

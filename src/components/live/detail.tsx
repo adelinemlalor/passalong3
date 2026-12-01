@@ -16,6 +16,7 @@ import { PersonAvatar } from "./welcome";
 import { personName } from "@/lib/passalong/live-rules";
 import { PhotoPicker } from "@/components/passalong/photo-picker";
 import { supabase } from "@/integrations/supabase/client";
+import { ItemPhoto } from "@/components/passalong/item-photo";
 export function MemberDetail({ id }: { id: string }) {
   const { data, act, busy } = useLive(),
     navigate = useNavigate();
@@ -65,7 +66,7 @@ export function MemberDetail({ id }: { id: string }) {
       </Link>
       <div className="detail-grid">
         <div className="detail-photo">
-          <img src={item.photo_url} alt={item.title} />
+          <ItemPhoto src={item.photo_url} alt={item.title} />
         </div>
         <section className="detail-info">
           <p className="eyebrow">{data.circles.filter((c) => item.circle_ids.includes(c.id)).map(c=>c.name).join(" · ")}</p>

@@ -10,6 +10,7 @@ import { LiveProvider, useLive } from "./context";
 import { LiveShell } from "./shell";
 import { MemberDetail } from "./detail";
 import { ConditionDisclosure, InvalidLink, Failure } from "./failure";
+import { ItemPhoto } from "@/components/passalong/item-photo";
 type Preview = Awaited<ReturnType<typeof getItemPreview>>;
 export function PublicItem({ item, id }: { item: Preview; id: string }) {
   const { user, loading } = useSession();
@@ -71,7 +72,7 @@ function SafePreview({ item, id }: { item: Preview; id: string }) {
       <main className="app-main">
         <div className="detail-grid">
           <div className="detail-photo">
-            <img src={item.photo_url} alt={item.title} />
+            <ItemPhoto src={item.photo_url} alt={item.title} />
           </div>
           <section className="detail-info">
             <p className="eyebrow">{item.circle_name}</p>

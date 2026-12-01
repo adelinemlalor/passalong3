@@ -1,3 +1,4 @@
+import { ItemPhoto } from "@/components/passalong/item-photo";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Heart, Search, PackageOpen, X, ArrowRight, Plus, Check } from "lucide-react";
@@ -16,7 +17,7 @@ export function ItemCard({ item, reason }: { item: LiveItem; reason?: string | u
   return (
     <article className="offer-card">
       <Link to="/i/$id" params={{ id: item.id }} className="live-photo">
-        <img src={item.photo_url} alt={item.title} />
+        <ItemPhoto src={item.photo_url} alt={item.title} />
         <span className="photo-tag">
           {available(item) ? "Available" : item.status.replace("_", " ")}
         </span>
@@ -205,7 +206,7 @@ export function Feed({ browse = false, initialCategory }: { browse?: boolean; in
       {!browse && <>
         <ClearoutPrompt />
         <section className="live-section"><h2>Ending soon</h2><p className="section-intro">One last look before these good things move on.</p>{items.some(i=>endingSoon(i))?<div className="live-grid home-grid">{items.filter(i=>endingSoon(i)).map(item=><ItemCard item={item} key={item.id}/>)}</div>:<div className="empty-state"><PackageOpen size={32}/><p>Nothing is ending soon. There’s still time to find your next good thing.</p><Button asChild variant="outline"><Link to="/browse">Take a look around</Link></Button></div>}</section>
-        <section className="live-section"><h2>Recently found a home</h2><p className="section-intro">Small things, new chapters.</p>{found.length?<div className="found-grid">{found.map(item=><article key={item.id} className="found-card"><img src={item.photo_url} alt={item.title}/><h3>{item.title} found a new home</h3></article>)}</div>:<div className="empty-state"><Heart size={32}/><p>The first new home is still to come.</p><Button asChild variant="outline"><Link to="/post">Pass something along</Link></Button></div>}</section>
+        <section className="live-section"><h2>Recently found a home</h2><p className="section-intro">Small things, new chapters.</p>{found.length?<div className="found-grid">{found.map(item=><article key={item.id} className="found-card"><ItemPhoto src={item.photo_url} alt={item.title}/><h3>{item.title} found a new home</h3></article>)}</div>:<div className="empty-state"><Heart size={32}/><p>The first new home is still to come.</p><Button asChild variant="outline"><Link to="/post">Pass something along</Link></Button></div>}</section>
         <section className="live-section"><h2>This month in your circles</h2><dl className="month-counts"><div><dd>{data.homeActivity.posted.filter(row=>scoped(row.circle_ids)).length}</dd><dt>Items posted</dt></div><div><dd>{passedThisMonth}</dd><dt>Items passed along</dt></div><div><dd>{data.homeActivity.members.filter(row=>scoped(row.circle_ids)).length}</dd><dt>Members</dt></div></dl></section>
         <section className="live-section post-invitation"><PackageOpen size={36}/><div><h2>Have something to pass along?</h2><p>A little space for you. A good find for someone else.</p></div><Button asChild><Link to="/post"><Plus size={16}/>Post</Link></Button></section>
       </>}

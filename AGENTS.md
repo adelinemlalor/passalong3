@@ -37,3 +37,4 @@
 - Placeholder names ("Circle member") are blocked by NameGate inside the _authenticated layout and never displayed (personName); a real first name is required before any screen.
 - The one-time welcome screen is tracked by profiles.welcomed (set via the profile action) and shown from Home; /welcome re-opens it without changing the flag.
 - PhotoPicker re-encodes every photo to JPEG in the browser so preview and upload match (HEIC and oversized files used to fail silently).
+- Item photos use a shared native-first image renderer with lazy browser-only HEIC decoding; this displays legacy uploads without changing private storage or item records.
