@@ -15,6 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useLive } from "./context";
+import { Walkthrough } from "./walkthrough";
 export function LiveShell({ children }: { children: ReactNode }) {
   const { data, circleFilter, setCircleId } = useLive(),
     location = useLocation(),
@@ -43,6 +44,7 @@ export function LiveShell({ children }: { children: ReactNode }) {
           </Link>
           <div className="flex items-center gap-2 min-w-0">
             <Button asChild variant="ghost" size="icon" title="My circles"><Link to="/circles" aria-label="My circles"><Users/></Link></Button>
+            <Walkthrough />
               <select
                 aria-label="Circle"
                 value={circleFilter}

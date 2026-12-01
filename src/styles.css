@@ -200,3 +200,20 @@ body:has(#lovable-badge) .live-app .composer{bottom:calc(73px + var(--hosting-la
 @media(max-width:760px){.live-app .live-card-body h3{font-size:18px}.found-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.month-counts dd{font-size:30px}.month-counts dt{font-size:12px}.home-grid{gap:12px}.live-app .home-grid .live-card-body{padding:12px}.live-app .home-grid .live-card-body p{font-size:12px}}
 
 .clearout-prompt{padding:14px 0;border-bottom:1px solid var(--border)}.clearout-prompt button{white-space:normal;height:auto;min-height:32px;text-align:left}.clearout-sheet{position:relative}.clearout-close{position:absolute;top:14px;right:14px;color:var(--muted-foreground)}
+
+/* Click-through product tour */
+.walkthrough-dialog{display:block;max-width:560px;max-height:min(88dvh,760px);overflow-y:auto;border:1px solid var(--border);border-radius:24px;background:var(--card);padding:28px;box-shadow:0 24px 80px color-mix(in oklch,var(--foreground) 18%,transparent)}
+.walkthrough-topline{display:flex;align-items:center;justify-content:space-between;gap:40px;padding-right:28px;font-size:12px;color:var(--muted-foreground)}
+.walkthrough-progress{margin:14px 0 24px;gap:5px}
+.walkthrough-icon{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--secondary);color:var(--primary);margin-bottom:18px}
+.walkthrough-title{font-family:'DM Serif Display',Georgia,serif;font-size:32px;font-weight:400;line-height:1.2;letter-spacing:0;padding-right:12px}
+.walkthrough-description{font-size:14px;line-height:1.7;margin-top:12px;color:var(--muted-foreground)}
+.walkthrough-points{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:13px}
+.walkthrough-points li{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.6;color:var(--foreground)}
+.walkthrough-points svg{flex-shrink:0;margin-top:3px;color:var(--sage-ink)}
+.walkthrough-actions{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--border);padding-top:20px}
+.walkthrough-actions button{min-width:112px}
+.walkthrough-foot{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--muted-foreground);font-size:11px;margin-top:16px;text-align:center}
+.walkthrough-privacy-link{display:flex;height:auto;min-height:36px;white-space:normal;text-align:center;line-height:1.5;margin:-8px auto 18px;font-size:12px}
+@media(max-width:760px){.walkthrough-dialog{padding:24px 20px;max-height:92dvh;border-radius:20px}.walkthrough-title{font-size:28px}.walkthrough-description{font-size:13px}.walkthrough-points{gap:12px;margin-top:17px}.walkthrough-points li{font-size:12px}.walkthrough-actions{position:sticky;bottom:-24px;background:var(--card);padding-bottom:4px}.walkthrough-actions button{min-width:0;flex:1}.walkthrough-foot{font-size:10px}}
+@media(max-width:380px){.walkthrough-dialog{padding:20px 16px}.walkthrough-title{font-size:25px}.walkthrough-topline{gap:16px}.walkthrough-progress{margin-bottom:18px}}
