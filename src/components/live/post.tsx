@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -26,6 +26,11 @@ export function Post() {
   const [customCategory,setCustomCategory]=useState("");
   const [pickupStyle,setPickupStyle]=useState("");
   const [step,setStep]=useState(1);
+  useEffect(()=>{
+    const onTour=(event:Event)=>{const next=(event as CustomEvent<number>).detail;setNudge(false);setStep(next>=1&&next<=5?next:1);};
+    window.addEventListener("passalong-tour-post-step",onTour);
+    return()=>window.removeEventListener("passalong-tour-post-step",onTour);
+  },[]);
   const headings=["What’s ready for a second chapter?","Give it a little name","Where does it fit in?","How should they pick it up?","Who can see it?"];
   const ready=[Boolean(image),Boolean(title.trim()&&condition),Boolean(category&&(category!=="other"||customCategory.trim())),Boolean(area&&pickupStyle),Boolean(audience.length)];
   if (!circleId) return <NoCircle />;
