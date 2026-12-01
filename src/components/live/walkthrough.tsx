@@ -19,8 +19,8 @@ const tab = (path: TourPath) => `.bottom-nav a[href="${path}"]`;
 const steps: TourStep[] = [
   {
     path: "/home",
-    title: "Welcome to Passalong",
-    body: "Let’s walk through the app together. We’ll visit each tab and go through posting an item step by step. Nothing is posted, claimed or sent during this tour.",
+    title: "What Passalong is",
+    body: "Passalong is a quiet way to pass things you no longer need to people you actually know — classmates, neighbors, anyone in your circles. You post an item, your circle sees it first, someone claims it, and you arrange pickup together. Nothing is bought or sold: good things just get used instead of thrown away. Let’s walk through it — nothing is posted, claimed or sent while you look around.",
     targets: [],
   },
   {
