@@ -61,13 +61,8 @@ export function matchesWish(
   return matchItemWish(item, wish, synonyms).match;
 }
 export function mainWord(title: string) {
-  return (
-    words(title).find(
-      (word) => !["a", "an", "the", "for", "with", "and", "my", "of"].includes(word),
-    ) ??
-    words(title)[0] ??
-    ""
-  );
+  const titleBeforeDetail = title.split(/,|\(|\s+-\s+/, 1)[0] ?? "";
+  return words(titleBeforeDetail).filter((word) => !/^\d+$/.test(word)).at(-1) ?? "";
 }
 export function quietHours(now: Date): boolean {
   const hour = Number(

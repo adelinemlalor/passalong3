@@ -251,9 +251,10 @@ export function Swipe() {
   }
   async function more() {
     if (!item) return;
-    await act("wish", { circle_id: circleId, category: item.category,custom_category:item.custom_category, text: mainWord(item.title) });
+    const wish = mainWord(item.title);
+    if (wish) await act("wish", { circle_id: circleId, category: item.category,custom_category:item.custom_category, text: wish });
     await pass();
-    toast.success("Added to your wishes.");
+    if (wish) toast.success("Added to your wishes.");
   }
   if (!circleId) return <div className="empty-state"><h1>Join a circle to see items</h1><p>Swipe shows things people in your circles are giving away.</p><Button asChild className="mt-4"><Link to="/find-circles">Find my circle</Link></Button></div>;
   return (
